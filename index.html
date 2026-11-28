@@ -783,7 +783,7 @@ input.num.rv:focus{border-color:var(--ink);outline:none;box-shadow:inset 0 0 0 1
 .menu button[role="menuitemcheckbox"]{padding-right:14px;gap:10px}
 .menu button:disabled{opacity:.4;cursor:default}
 .menu button[aria-current="true"]{font-weight:700;color:var(--ink)}
-.app[data-mode="photo"] .only-design{display:none!important}
+.app[data-mode="photo"] .only-design,.app[data-mode="audio"] .only-design{display:none!important}
 .rail .sheet-btn,.sheet-x{display:none}
 .vbar.pages{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px}
 .vbar.pages .pg-cards{flex:1 1 220px;min-width:0}
@@ -809,7 +809,7 @@ body:not(.show-help) .drawer p.hint:not([id]),body:not(.show-help) #pDoc>p.hint:
   .mode-dd .menu{left:0;right:auto}
   .more-btn{display:inline-flex}
   #undoBtn{margin-left:auto}
-  .app[data-mode="photo"] .more-btn{margin-left:auto}
+  .app[data-mode="photo"] .more-btn,.app[data-mode="audio"] .more-btn{margin-left:auto}
   .top-extra{display:none;position:absolute;left:0;right:0;top:100%;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--float-shadow);padding:10px 12px;flex-wrap:wrap;gap:6px;align-items:center;z-index:55}
   .top-extra.open{display:flex}
   .top-extra .grow{display:none}
@@ -922,6 +922,56 @@ body:not(.show-help) .drawer p.hint:not([id]),body:not(.show-help) #pDoc>p.hint:
   .pm-stage{background:var(--mat)}
   .modal.as-page .dlg{border-radius:14px}
 }
+/*AM_CSS_BEGIN*/
+/* ===== audio cut ===== */
+.am{min-height:0;overflow:auto;background:var(--mat);padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.am-empty{margin:40px auto;width:min(560px,100%);text-align:center}
+.am-empty .dz{padding:40px 20px;background:var(--panel)}
+.am h2{font:700 18px var(--display);color:var(--ink);margin:0}
+.am-main{max-width:1180px;margin:0 auto;display:grid;gap:12px}
+.am-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.am-head{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.am-ttl{display:grid;gap:2px;min-width:0;flex:1}
+.am-ttl b{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.am-wave{position:relative;height:132px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.am-wave.zoom{height:96px;margin-top:8px}
+.am-wave canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.am-play{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.am-play #amPlay{min-width:110px;height:44px}
+.am-time{font-variant-numeric:tabular-nums;color:var(--text);font-size:15px}
+.am-time b{color:var(--ink)}
+.am-nudge{display:flex;gap:6px;margin-left:auto}
+.am-nudge .btn{min-width:56px;height:38px}
+.am-keys{margin:10px 0 0}
+.am-bounds{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.am-brow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.am-bl{font-weight:700;color:var(--ink);min-width:28px}
+.am-tin{width:96px!important;height:38px!important;font-variant-numeric:tabular-nums;text-align:center}
+.am-brow .btn{height:38px}
+.am-out{display:grid;gap:10px}
+.am-len{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--text)}
+.am-len b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.am-warn{color:var(--caution);font-weight:700;font-size:13.5px}
+.am-acts{display:flex;gap:8px;flex-wrap:wrap}
+.am-acts .btn{height:44px}
+.am-acts .btn.emph{margin-left:auto}
+.am-load{margin:60px auto;width:min(460px,100%);text-align:center}
+@media (max-width:980px){
+  .am{padding:10px 10px 40px}
+  .am-bounds{grid-template-columns:1fr}
+  .am-nudge{margin-left:0;width:100%}
+  .am-nudge .btn{flex:1}
+  .am-keys{display:none}
+  .am-wave{height:110px}
+  .am-acts .btn{flex:1 1 100%}
+  .am-acts .btn.emph{margin-left:0;order:-1}
+}
+/* top bar has one more menu now: let the canvas-size button shrink before anything gets cut off */
+.doc-title .sizebtn{flex:0 1 auto;min-width:0;overflow:hidden}
+#sizeLbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media (max-width:1400px) and (min-width:981px){ .modes button{padding:0 9px;font-size:14px} .top .btn.ghost{padding:0 7px} .logo{margin-right:6px} }
+/*AM_CSS_END*/
 </style>
 </head>
 <body>
@@ -986,10 +1036,10 @@ body:not(.show-help) .drawer p.hint:not([id]),body:not(.show-help) #pDoc>p.hint:
 <div class="app">
   <header class="top">
     <div class="logo">Design by FC</div>
-    <nav class="modes" id="modes" aria-label="메뉴"><button data-mode="design" aria-current="true">디자인</button><button data-mode="photo">사진 보정</button><button data-mode="convert">일괄 변환</button><button data-mode="mine">마이스페이스</button></nav>
+    <nav class="modes" id="modes" aria-label="메뉴"><button data-mode="design" aria-current="true">디자인</button><button data-mode="photo">사진 보정</button><button data-mode="audio">음성 자르기</button><button data-mode="convert">일괄 변환</button><button data-mode="mine">마이스페이스</button></nav>
     <div class="menu-wrap mode-dd">
       <button class="btn" id="modeBtn" aria-haspopup="true" aria-expanded="false"><span id="modeLbl">디자인</span><svg class="i" style="width:14px;height:14px"><use href="#i-chev"/></svg></button>
-      <div class="menu" id="modeMenu" hidden role="menu"><button data-mode="design" aria-current="true">디자인</button><button data-mode="photo">사진 보정</button><button data-mode="convert">일괄 변환</button><button data-mode="mine">마이스페이스</button></div>
+      <div class="menu" id="modeMenu" hidden role="menu"><button data-mode="design" aria-current="true">디자인</button><button data-mode="photo">사진 보정</button><button data-mode="audio">음성 자르기</button><button data-mode="convert">일괄 변환</button><button data-mode="mine">마이스페이스</button></div>
     </div>
     <button class="btn icon ghost only-design" id="undoBtn" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg class="i"><use href="#i-undo"/></svg></button>
     <button class="btn icon ghost only-design" id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행"><svg class="i"><use href="#i-redo"/></svg></button>
@@ -1050,6 +1100,7 @@ body:not(.show-help) .drawer p.hint:not([id]),body:not(.show-help) #pDoc>p.hint:
   </header>
 
   <section class="pm" id="photoMode" hidden></section>
+  <section class="am" id="audioMode" hidden></section>
   <div class="work" data-sheet="">
     <nav class="rail" role="tablist" aria-label="도구">
       <button role="tab" data-tab="tpl" aria-selected="true"><span class="ic"><svg class="i"><use href="#i-tpl"/></svg></span>템플릿</button>
@@ -1681,6 +1732,36 @@ body:not(.show-help) .drawer p.hint:not([id]),body:not(.show-help) #pDoc>p.hint:
 </div>
 <div class="cut-brush" id="cutBrush" hidden></div>
 <script type="text/plain" id="i18nEN">
+음성 자르기 ⇒ Audio cut
+MP3 파일을 끌어다 놓거나 ⇒ Drop an MP3 file here, or
+MP3 고르기 ⇒ Choose MP3
+설교 녹음처럼 1~2시간짜리 긴 파일도 괜찮아요 ⇒ Long recordings of 1–2 hours are fine
+원하는 부분만 골라 MP3로 저장하거나, 바로 영상 만들기로 보내 쇼츠를 만들어요. 다시 변환하지 않고 잘라서 음질이 그대로예요. 파일은 이 기기 안에서만 처리돼요. ⇒ Keep just the part you want as an MP3, or send it straight to Make video for a Short. It is cut without re-encoding, so the sound is unchanged. Files stay on this device.
+다른 파일 ⇒ Other file
+전체 ⇒ Whole file
+▶ 재생 ⇒ ▶ Play
+❚❚ 멈춤 ⇒ ❚❚ Pause
+재생 ⇒ Play
+멈춤 ⇒ Pause
+−5초 ⇒ −5s
+−1초 ⇒ −1s
++1초 ⇒ +1s
++5초 ⇒ +5s
+시작 ⇒ Start
+끝 ⇒ End
+여기서 시작 ⇒ Start here
+여기서 끝 ⇒ End here
+▶ 시작부터 듣기 ⇒ ▶ Play from start
+▶ 끝 5초 전부터 듣기 ⇒ ▶ Play last 5 s
+고른 길이 ⇒ Selected length
+▶ 고른 부분 처음부터 듣기 ⇒ ▶ Play selection
+MP3로 저장 ⇒ Save as MP3
+영상 만들기로 보내기 ⇒ Send to Make video
+파형 그리는 중… ⇒ Drawing waveform…
+파형 그리는 중… {#}% ⇒ Drawing waveform… {#}%
+파일을 살펴보는 중… ⇒ Reading file…
+파일을 살펴보는 중… {#}% ⇒ Reading file… {#}%
+3분이 넘어요. 세로로 만들어도 쇼츠가 아닌 일반 영상으로 올라가요. ⇒ Over 3 minutes: even in portrait it will be posted as a regular video, not a Short.
 저장 크기 {#}개 선택 ⇒ {#} sizes selected
 저장 크기를 골라 주세요 ⇒ Pick at least one size
 저장 ⇒ Save
@@ -7392,7 +7473,7 @@ document.fonts && document.fonts.addEventListener && document.fonts.addEventList
 /* keyboard & clipboard */
 let clip = null;
 document.addEventListener('keydown', e => {
-  if (curMode() === 'photo' && e.key !== 'Escape') return;   // design shortcuts must not touch the canvas from the photo page
+  if ((curMode() === 'photo' || curMode() === 'audio') && e.key !== 'Escape') return;   // design shortcuts must not touch the canvas from the other pages
   const o = act(), mod = e.ctrlKey || e.metaKey;
   if (!$('#cutModal').hidden) {
     if (e.key === 'Escape') closeCut();
@@ -7416,7 +7497,7 @@ document.addEventListener('keydown', e => {
 });
 const nudgeCommit = debounce(() => commit(), 400);
 document.addEventListener('paste', e => {
-  if (isTyping(e.target) || curMode() === 'photo') return; const o = act(); if (o && o.isEditing) return;
+  if (isTyping(e.target) || curMode() === 'photo' || curMode() === 'audio') return; const o = act(); if (o && o.isEditing) return;
   const items = [...(e.clipboardData?.items || [])];
   const img = items.find(i => i.kind === 'file' && /^image\//.test(i.type));
   if (img) { e.preventDefault(); handleImageFile(img.getAsFile()); return; }
@@ -8256,6 +8337,7 @@ $('#avBar').onchange = () => pvDraw(PV.t);
 function openAV() {
   $('#avVar').innerHTML = proj.vars.map((v, i) => `<option value="${i}"${i === proj.cur ? ' selected' : ''}>${esc(artName(i))}${v.label ? ' · ' + esc(v.label) : ''}</option>`).join('');
   $('#avMode').value = proj.vars.length > 1 ? 'seq' : 'one';
+  if (AV.cutFor != null && AV.cutFor < proj.vars.length) { $('#avMode').value = 'one'; $('#avVar').value = String(AV.cutFor); }   /* audio sent from the cutter belongs to that one artboard */
   $('#avProg').hidden = true; $('#avModal').hidden = false; pvStop(); PV.key = ''; PV.bases = []; PV.t = 0; avRefresh();
 }
 $('#vidMakeBtn').onclick = openAV;
@@ -8265,11 +8347,13 @@ $('#avTl').addEventListener('keydown', e => { if (e.target.matches('[data-avdur]
 $('#avX').onclick = $('#avCancel').onclick = () => { if (AV.busy) { AV.cancel = true; return; } pvStop(); $('#avModal').hidden = true; $('#avAudio').pause(); };
 $('#avPick').onclick = () => $('#avFile').click();
 $('#avNoAudio').onclick = () => { pvStop(); AV.buf = null; AV.name = ''; $('#avAudio').pause(); $('#avAudio').removeAttribute('src'); if (AV.url) URL.revokeObjectURL(AV.url); AV.url = null; $('#avInfo').hidden = true; avRefresh(); };
-$('#avFile').onchange = e => { if (e.target.files[0]) loadAudio(e.target.files[0]); e.target.value = ''; };
+$('#avFile').onchange = e => { if (e.target.files[0]) { AV.cutFor = null; loadAudio(e.target.files[0]); } e.target.value = ''; };
 ['dragenter', 'dragover'].forEach(ev => $('#avDz').addEventListener(ev, e => { e.preventDefault(); $('#avDz').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(ev => $('#avDz').addEventListener(ev, e => { e.preventDefault(); $('#avDz').classList.remove('over'); }));
 $('#avDz').addEventListener('drop', e => { const f = [...e.dataTransfer.files].find(f => /^audio\//.test(f.type) || /\.(mp3|wav|m4a|aac|ogg|flac|opus)$/i.test(f.name)); if (f) loadAudio(f); });
 async function loadAudio(file) {
+  const compressed = /\.(mp3|m4a|aac|ogg|opus)$/i.test(file.name) || /mpeg|mp4|aac|ogg|opus/.test(file.type);
+  if ((compressed && file.size > 60e6) || file.size > 500e6) { toast('1시간 가까이 되는 긴 음성은 여기에 바로 넣으면 브라우저가 멈출 수 있어요. 위 메뉴의 ‘음성 자르기’에서 필요한 부분만 잘라서 보내 주세요.', 6500); return; }
   pvStop();
   $('#avGo').disabled = true; $('#avInfo').hidden = false; $('#avName').textContent = file.name; $('#avDur').textContent = '읽는 중…';
   try {
@@ -9357,13 +9441,13 @@ function applyTheme(v) {
 $$('[data-theme-set]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet)));
 applyTheme(lsGet('tg.theme') || '');
 /* ---------------- top menu: modes, phone sheets, help text ---------------- */
-const MODE_NAMES = { design: '디자인', photo: '사진 보정', convert: '일괄 변환', mine: '마이스페이스' };
+const MODE_NAMES = { design: '디자인', photo: '사진 보정', audio: '음성 자르기', convert: '일괄 변환', mine: '마이스페이스' };
 function markMode(m) {
   $$('[data-mode]').forEach(b => b.setAttribute('aria-current', b.dataset.mode === m));
   $('#modeLbl').textContent = MODE_NAMES[m];
 }
 function curMode() { return $('.app').dataset.mode || 'design'; }
-function modeFromTab(k) { if (curMode() === 'photo' || !$('#bxModal').hidden) return; const m = k === 'mine' ? 'mine' : 'design'; $('.app').dataset.mode = m; markMode(m); }
+function modeFromTab(k) { if (curMode() === 'photo' || curMode() === 'audio' || !$('#bxModal').hidden) return; const m = k === 'mine' ? 'mine' : 'design'; $('.app').dataset.mode = m; markMode(m); }
 function setSheet(v) {
   const w = $('.work'); w.dataset.sheet = v || '';
   $('#inspBtn').setAttribute('aria-pressed', v === 'insp');
@@ -9373,11 +9457,13 @@ function setMode(m) {
   const app = $('.app');
   if (m === 'convert') { bxOpen(); return; }
   if (!$('#bxModal').hidden) $('#bxModal').hidden = true;
-  const photo = m === 'photo';
+  const photo = m === 'photo', audio = m === 'audio';
+  if (!audio && typeof amLeave === 'function') amLeave();
   app.dataset.mode = m; markMode(m);
-  $('.work').hidden = photo; $('#photoMode').hidden = !photo;
+  $('.work').hidden = photo || audio; $('#photoMode').hidden = !photo; $('#audioMode').hidden = !audio;
   $('#topExtra').classList.remove('open');
   if (photo) { if (typeof pmEnter === 'function') pmEnter(); return; }
+  if (audio) { amEnter(); return; }
   if (m === 'mine') { showTab('mine'); msSet(msMode); setSheet('drawer'); }
   else if (lsGet('tg.tab') === 'mine') showTab('tpl');
   requestAnimationFrame(fit);
@@ -9956,6 +10042,407 @@ async function pmToDesign() {
 }
 if (new URLSearchParams(location.search).has('pmdebug')) window.__PM = { PM, pmAdd, pmExport, pmFaces, pmSelect, setMode, pmJudge, pmList };
 /*PM_JS_END*/
+/*AM_JS_BEGIN*/
+/* ---------------- audio cut: pick a stretch of a long MP3 (e.g. the prayer in a sermon) ----------------
+   The file is never decoded as a whole (an hour and a half would need ~2 GB). It is indexed frame by frame,
+   cut by byte ranges (no re-encoding, so no quality loss), and played back from frame-aligned slices so the
+   on-screen time is exact even for VBR files, where the browser's own seeking can be seconds off. */
+const AM = { file: null, ix: null, url: null, pos: 0, base: 0, playing: false, stopAt: null, start: null, end: null,
+  peaks: null, peakStep: 0.25, token: 0, built: false, raf: 0, zoom: { s: null, e: null }, drag: null, busy: false };
+const AM_SHORTS = 180;
+const AM_BR = { '1-1': [0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448], '1-2': [0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384],
+  '1-3': [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], '2-1': [0, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256],
+  '2-2': [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160] };
+AM_BR['2-3'] = AM_BR['2-2'];
+const AM_SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+function amHdr(b0, b1, b2) {
+  if (b0 !== 0xFF || (b1 & 0xE0) !== 0xE0) return null;
+  const ver = (b1 >> 3) & 3, lay = (b1 >> 1) & 3, bri = b2 >> 4, sri = (b2 >> 2) & 3, pad = (b2 >> 1) & 1;
+  if (ver === 1 || lay === 0 || bri === 0 || bri === 15 || sri === 3) return null;
+  const L = 4 - lay, v = ver === 3 ? 1 : 2, br = AM_BR[v + '-' + L][bri] * 1000, sr = AM_SR[ver][sri];
+  let len, spf;
+  if (L === 1) { len = (Math.floor(12 * br / sr) + pad) * 4; spf = 384; }
+  else { const half = L === 3 && v === 2; len = Math.floor((half ? 72 : 144) * br / sr) + pad; spf = half ? 576 : 1152; }
+  return { sr, len, spf, key: ((b1 & 0xFE) << 8) | sri };
+}
+// byte offset of every audio frame
+async function amIndex(file, onProg) {
+  const CH = 4 << 20; let buf = null, base = 0;
+  const has = (p, n) => buf && p >= base && p + n <= base + buf.length;
+  const load = async p => { base = p; buf = new Uint8Array(await file.slice(p, Math.min(file.size, p + CH)).arrayBuffer()); };
+  const hdrAt = async p => { if (p + 4 > file.size) return null; if (!has(p, 4)) await load(p); const i = p - base; return amHdr(buf[i], buf[i + 1], buf[i + 2]); };
+  let pos = 0;
+  await load(0);
+  if (buf.length >= 10 && buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) pos = 10 + ((buf[6] & 127) << 21 | (buf[7] & 127) << 14 | (buf[8] & 127) << 7 | (buf[9] & 127)) + ((buf[5] & 0x10) ? 10 : 0);
+  let key = null;
+  // a real frame is one whose next frame lines up too; tags and cover art can contain stray sync bytes
+  async function sync(p, max) {
+    const lim = Math.min(file.size - 4, p + max);
+    for (; p < lim; p++) {
+      if (!has(p, 4)) await load(p);
+      const i = p - base; if (buf[i] !== 0xFF) continue;
+      const h = amHdr(buf[i], buf[i + 1], buf[i + 2]); if (!h || (key !== null && h.key !== key)) continue;
+      if (p + h.len + 4 > file.size) { if (key !== null) return [p, h]; continue; }
+      const h2 = await hdrAt(p + h.len); if (h2 && h2.key === h.key) return [p, h];
+    }
+    return null;
+  }
+  let r = await sync(pos, 2 << 20);
+  if (!r) throw new Error('not-mp3');
+  let h = r[1]; pos = r[0]; key = h.key;
+  const sr = h.sr, spf = h.spf;
+  // an encoder info frame (Xing / Info / VBRI) is a header, not sound
+  { if (!has(pos, 64)) await load(pos); const i = pos - base, s = String.fromCharCode(...buf.subarray(i + 4, i + 64)); if (/Xing|Info/.test(s) || s.slice(32, 36) === 'VBRI') pos += h.len; }
+  let off = new Float64Array(1 << 16), n = 0, last = performance.now();
+  while (pos + 4 <= file.size) {
+    if (!has(pos, 4)) await load(pos);
+    const i = pos - base; h = amHdr(buf[i], buf[i + 1], buf[i + 2]);
+    if (!h || h.key !== key) { r = await sync(pos + 1, 64 << 10); if (!r) break; pos = r[0]; continue; }
+    if (pos + h.len > file.size) break;
+    if (n === off.length) { const o = new Float64Array(n * 2); o.set(off); off = o; }
+    off[n++] = pos; pos += h.len;
+    if (performance.now() - last > 60) { last = performance.now(); onProg && onProg(pos / file.size); await sleep(0); }
+  }
+  if (n < 10) throw new Error('not-mp3');
+  return { off: off.subarray(0, n), end: pos, n, sr, spf, fd: spf / sr, dur: n * spf / sr };
+}
+const amFrame = t => Math.max(0, Math.min(AM.ix.n - 1, Math.floor(t / AM.ix.fd + 1e-6)));
+const amOff = i => i < AM.ix.n ? AM.ix.off[i] : AM.ix.end;
+// decode a stretch [t0, t1) at a low rate; two frames are fed in before it so the decoder has what it needs
+async function amDecode(t0, t1, rate) {
+  const a = Math.max(0, amFrame(t0) - 2), b = Math.min(AM.ix.n, amFrame(t1) + 2);
+  const bytes = await AM.file.slice(amOff(a), amOff(b)).arrayBuffer();
+  const ctx = new OfflineAudioContext(1, 1, rate);
+  const ab = await ctx.decodeAudioData(bytes);
+  const d = ab.getChannelData(0), d2 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : null;
+  return { t: a * AM.ix.fd, rate: ab.sampleRate, d, d2 };
+}
+function amFmt(t, tenths) {
+  if (t == null || !isFinite(t)) return '--:--';
+  t = Math.max(0, t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  const ss = tenths ? s.toFixed(1).padStart(4, '0') : String(Math.floor(s)).padStart(2, '0');
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + ss;
+}
+function amParse(str) {
+  const p = String(str || '').trim().replace(/[분]/g, ':').replace(/[초\s]/g, '').split(':').filter(x => x !== '');
+  if (!p.length || p.some(x => !/^\d+(\.\d+)?$/.test(x))) return NaN;
+  return p.reduce((a, x) => a * 60 + parseFloat(x), 0);
+}
+const amCss = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+
+/* ---- UI ---- */
+function amBuild() {
+  if (AM.built) return; AM.built = true;
+  $('#audioMode').innerHTML = `
+  <input type="file" id="amFile" accept=".mp3,audio/mpeg" hidden>
+  <audio id="amAudio" preload="auto"></audio>
+  <div class="am-empty" id="amEmpty">
+    <div class="dz" id="amDz"><h2>음성 자르기</h2><div>MP3 파일을 끌어다 놓거나</div><button class="btn primary" id="amPick">MP3 고르기</button>
+    <div style="font-size:12.5px">설교 녹음처럼 1~2시간짜리 긴 파일도 괜찮아요</div></div>
+    <p class="hint">원하는 부분만 골라 MP3로 저장하거나, 바로 영상 만들기로 보내 쇼츠를 만들어요. 다시 변환하지 않고 잘라서 음질이 그대로예요. 파일은 이 기기 안에서만 처리돼요.</p>
+  </div>
+  <div class="am-main" id="amMain" hidden>
+    <div class="am-card am-head"><div class="am-ttl"><b id="amName" data-noi18n></b><span class="hint" id="amMeta" style="margin:0"></span></div><button class="btn sm" id="amOther">다른 파일</button></div>
+    <div class="am-card">
+      <div class="am-lab"><span>전체</span><span class="hint" id="amWaveT" style="margin:0"></span></div>
+      <div class="am-wave" id="amWaveBox"><canvas id="amWave" aria-label="전체 파형. 누르면 그 위치로 이동해요"></canvas></div>
+      <div class="am-play">
+        <button class="btn primary" id="amPlay" aria-label="재생"><span id="amPlayT">▶ 재생</span></button>
+        <span class="am-time"><b id="amPos">0:00</b> / <span id="amDur">0:00</span></span>
+        <div class="am-nudge" role="group" aria-label="앞뒤로 이동"><button class="btn sm" data-seek="-5">−5초</button><button class="btn sm" data-seek="-1">−1초</button><button class="btn sm" data-seek="1">+1초</button><button class="btn sm" data-seek="5">+5초</button></div>
+      </div>
+      <p class="hint am-keys">단축키: <span class="kbd">Space</span> 재생·멈춤 · <span class="kbd">←</span><span class="kbd">→</span> 1초 (Shift는 5초) · <span class="kbd">I</span> 여기서 시작 · <span class="kbd">O</span> 여기서 끝</p>
+    </div>
+    <div class="am-card am-bounds">
+      <div class="am-b" data-b="s">
+        <div class="am-brow"><span class="am-bl">시작</span><input class="txt am-tin" id="amStartIn" inputmode="decimal" placeholder="--:--" aria-label="시작 시각"><button class="btn sm primary" id="amSetS">여기서 시작</button>
+          <button class="btn sm" data-bn="s:-0.5" aria-label="시작을 0.5초 앞으로">−0.5</button><button class="btn sm" data-bn="s:0.5" aria-label="시작을 0.5초 뒤로">+0.5</button><button class="btn sm ghost" id="amHearS">▶ 시작부터 듣기</button></div>
+        <div class="am-wave zoom"><canvas id="amZoomS" aria-label="시작 부분 확대 파형. 누르거나 끌어서 시작점을 옮겨요"></canvas></div>
+      </div>
+      <div class="am-b" data-b="e">
+        <div class="am-brow"><span class="am-bl">끝</span><input class="txt am-tin" id="amEndIn" inputmode="decimal" placeholder="--:--" aria-label="끝 시각"><button class="btn sm primary" id="amSetE">여기서 끝</button>
+          <button class="btn sm" data-bn="e:-0.5" aria-label="끝을 0.5초 앞으로">−0.5</button><button class="btn sm" data-bn="e:0.5" aria-label="끝을 0.5초 뒤로">+0.5</button><button class="btn sm ghost" id="amHearE">▶ 끝 5초 전부터 듣기</button></div>
+        <div class="am-wave zoom"><canvas id="amZoomE" aria-label="끝 부분 확대 파형. 누르거나 끌어서 끝점을 옮겨요"></canvas></div>
+      </div>
+    </div>
+    <div class="am-card am-out">
+      <div class="am-len"><span>고른 길이</span><b id="amLen">--:--</b><span class="am-warn" id="amWarn" hidden></span></div>
+      <div class="am-acts"><button class="btn" id="amHearAll">▶ 고른 부분 처음부터 듣기</button><button class="btn" id="amSave"><svg class="i"><use href="#i-down"/></svg>MP3로 저장</button><button class="btn emph" id="amToVid"><svg class="i"><use href="#i-film"/></svg>영상 만들기로 보내기</button></div>
+      <p class="hint" style="margin:6px 0 0">영상 만들기로 보내면 쇼츠 크기(1080×1920) 아트보드가 준비돼요. 배경을 꾸민 뒤 <b>도구 → 영상 만들기</b>에서 MP4로 저장하세요.</p>
+    </div>
+  </div>
+  <div class="am-load" id="amLoad" hidden><div class="bar"><i id="amLoadBar"></i></div><p class="hint" id="amLoadT"></p></div>`;
+  const a = $('#amAudio');
+  $('#amPick').onclick = $('#amOther').onclick = () => $('#amFile').click();
+  $('#amFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) amOpen(f); };
+  const dz = $('#audioMode');
+  dz.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); $('#amDz').classList.add('over'); });
+  dz.addEventListener('dragleave', () => $('#amDz').classList.remove('over'));
+  dz.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); $('#amDz').classList.remove('over'); const f = [...(e.dataTransfer.files || [])][0]; if (f) amOpen(f); });
+  $('#amPlay').onclick = () => AM.playing ? amPause() : amPlayFrom(AM.pos);
+  $$('#audioMode [data-seek]').forEach(b => b.onclick = () => amSeek(amPosNow() + +b.dataset.seek));
+  $('#amSetS').onclick = () => amSetB('s', amPosNow());
+  $('#amSetE').onclick = () => amSetB('e', amPosNow());
+  $$('#audioMode [data-bn]').forEach(b => b.onclick = () => { const [k, d] = b.dataset.bn.split(':'); const cur = k === 's' ? AM.start : AM.end; if (cur != null) amSetB(k, cur + +d); });
+  [['#amStartIn', 's'], ['#amEndIn', 'e']].forEach(([sel, k]) => {
+    const inp = $(sel);
+    inp.onchange = () => { const t = amParse(inp.value); if (isFinite(t)) amSetB(k, t); else { toast('시각은 32:10 또는 1:02:03처럼 써 주세요.'); amUI(); } };
+    inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
+  });
+  $('#amHearS').onclick = () => { if (AM.start != null) amPlayFrom(AM.start, AM.end != null ? Math.min(AM.end, AM.start + 15) : AM.start + 15); };
+  $('#amHearE').onclick = () => { if (AM.end != null) amPlayFrom(Math.max(AM.start ?? 0, AM.end - 5), AM.end); };
+  $('#amHearAll').onclick = () => { if (amOk()) amPlayFrom(AM.start, AM.end); };
+  $('#amSave').onclick = amSave;
+  $('#amToVid').onclick = amToVideo;
+  a.onended = () => { AM.pos = AM.ix ? AM.ix.dur : 0; amPause(); };
+  // drag on the overview: near a handle moves it, anywhere else moves the playhead
+  const wv = $('#amWave');
+  wv.addEventListener('pointerdown', e => {
+    if (!AM.ix) return; wv.setPointerCapture(e.pointerId);
+    const r = wv.getBoundingClientRect(), x = e.clientX - r.left, X = t => t / AM.ix.dur * r.width;
+    const near = k => { const t = k === 's' ? AM.start : AM.end; return t != null && Math.abs(X(t) - x) < 12; };
+    AM.drag = near('e') ? { k: 'e', el: wv } : near('s') ? { k: 's', el: wv } : { k: 'p', el: wv };
+    amDragTo(e);
+  });
+  const zoomDown = k => e => { if (!AM.ix || (k === 's' ? AM.start : AM.end) == null) return; e.currentTarget.setPointerCapture(e.pointerId); AM.drag = { k, el: e.currentTarget, zoom: true }; amDragTo(e); };
+  $('#amZoomS').addEventListener('pointerdown', zoomDown('s'));
+  $('#amZoomE').addEventListener('pointerdown', zoomDown('e'));
+  document.addEventListener('pointermove', e => { if (AM.drag) amDragTo(e); });
+  const up = () => { if (!AM.drag) return; const d = AM.drag; AM.drag = null; if (d.k === 'p') amSeek(AM.dragT); else { amZoomLoad(d.k); amUI(); } };
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  new ResizeObserver(() => amDrawAll()).observe($('#amMain'));
+  $$('[data-theme-set]').forEach(b => b.addEventListener('click', () => setTimeout(amDrawAll, 30)));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTimeout(amDrawAll, 30));
+  document.addEventListener('keydown', e => {
+    if (curMode() !== 'audio' || !AM.ix || isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ') { e.preventDefault(); AM.playing ? amPause() : amPlayFrom(AM.pos); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); amSeek(amPosNow() + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 5 : 1)); }
+    else if (e.key === 'i' || e.key === 'I' || e.key === 'ㅑ') { e.preventDefault(); amSetB('s', amPosNow()); }
+    else if (e.key === 'o' || e.key === 'O' || e.key === 'ㅐ') { e.preventDefault(); amSetB('e', amPosNow()); }
+  });
+}
+function amDragTo(e) {
+  const d = AM.drag, r = d.el.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  let t;
+  if (d.zoom) { const z = AM.zoom[d.k]; if (!z) return; t = z.t0 + f * (z.t1 - z.t0); }
+  else t = f * AM.ix.dur;
+  if (d.k === 'p') { AM.dragT = t; if (!AM.playing) AM.pos = t; amDrawAll(); amTime(); }
+  else amSetB(d.k, t, true);
+}
+function amEnter() { amBuild(); amUI(); requestAnimationFrame(amDrawAll); }
+function amLeave() { if (AM.playing) amPause(); }
+const amOk = () => AM.start != null && AM.end != null && AM.end - AM.start >= 0.5;
+const amPosNow = () => AM.playing ? AM.base + $('#amAudio').currentTime : AM.pos;
+
+async function amOpen(file) {
+  if (!/\.mp3$/i.test(file.name) && file.type !== 'audio/mpeg') { toast('지금은 MP3 파일만 자를 수 있어요.', 3600); return; }
+  if (AM.busy) return; AM.busy = true;
+  amPause(); const tok = ++AM.token;
+  $('#amEmpty').hidden = true; $('#amMain').hidden = true; $('#amLoad').hidden = false;
+  $('#amLoadT').textContent = '파일을 살펴보는 중…'; $('#amLoadBar').style.width = '0%';
+  try {
+    const ix = await amIndex(file, p => { $('#amLoadBar').style.width = Math.round(p * 100) + '%'; $('#amLoadT').textContent = `파일을 살펴보는 중… ${Math.round(p * 100)}%`; });
+    if (tok !== AM.token) return;
+    if (AM.url) URL.revokeObjectURL(AM.url); AM.url = null;
+    Object.assign(AM, { file, ix, pos: 0, start: null, end: null, stopAt: null, zoom: { s: null, e: null } });
+    AM.peaks = new Float32Array(Math.ceil(ix.dur / AM.peakStep) + 1);
+    $('#amName').textContent = file.name;
+    $('#amMeta').textContent = `${amFmt(ix.dur)} · ${ix.sr / 1000}kHz · ${fmtBytes(file.size)}`;
+    $('#amLoad').hidden = true; $('#amMain').hidden = false;
+    amUI(); amDrawAll();
+    amPeaksRun(tok);
+  } catch (e) {
+    console.error(e);
+    $('#amLoad').hidden = true; $('#amMain').hidden = !AM.ix; $('#amEmpty').hidden = !!AM.ix;
+    toast('이 파일은 MP3로 읽지 못했어요. 다른 MP3로 해 보세요.', 4200);
+  } finally { AM.busy = false; }
+}
+// overview waveform, filled in a piece at a time so the page stays responsive
+async function amPeaksRun(tok) {
+  const ix = AM.ix, step = AM.peakStep, P = AM.peaks, CH = 40;
+  $('#amWaveT').textContent = '파형 그리는 중…';
+  let last = 0;
+  for (let t = 0; t < ix.dur; t += CH) {
+    if (tok !== AM.token) return;
+    try {
+      const r = await amDecode(t, Math.min(ix.dur, t + CH), 8000);
+      const s0 = Math.max(0, Math.round((t - r.t) * r.rate)), s1 = Math.min(r.d.length, Math.round((Math.min(ix.dur, t + CH) - r.t) * r.rate));
+      for (let s = s0; s < s1; s++) { const v = r.d2 ? Math.max(Math.abs(r.d[s]), Math.abs(r.d2[s])) : Math.abs(r.d[s]); const k = Math.floor((r.t + s / r.rate) / step); if (v > P[k]) P[k] = v; }
+    } catch (e) { console.warn('waveform piece', t, e); }
+    if (performance.now() - last > 250) { last = performance.now(); amDraw(); $('#amWaveT').textContent = `파형 그리는 중… ${Math.round(Math.min(1, (t + CH) / ix.dur) * 100)}%`; }
+    await sleep(0);
+  }
+  if (tok !== AM.token) return;
+  $('#amWaveT').textContent = ''; amDraw();
+}
+async function amZoomLoad(k) {
+  const t = k === 's' ? AM.start : AM.end; if (t == null || !AM.ix) { AM.zoom[k] = null; amDrawZoom(k); return; }
+  const half = 6, t0 = Math.max(0, t - half), t1 = Math.min(AM.ix.dur, t + half), tok = AM.token;
+  try {
+    const r = await amDecode(t0, t1, 22050);
+    if (tok !== AM.token || (k === 's' ? AM.start : AM.end) !== t) return;
+    AM.zoom[k] = { t0, t1, r }; amDrawZoom(k);
+  } catch (e) { console.warn('zoom', e); }
+}
+function amSetB(k, t, dragging) {
+  if (!AM.ix) return;
+  t = Math.max(0, Math.min(AM.ix.dur, Math.round(t * 10) / 10));
+  if (k === 's') { if (AM.end != null && AM.end <= t + 0.4) { AM.end = null; if (!dragging) toast('시작이 끝보다 뒤라서 끝을 지웠어요. 끝을 다시 골라 주세요.'); } AM.start = t; }
+  else { if (AM.start != null && t <= AM.start + 0.4) { toast('끝은 시작보다 뒤여야 해요.'); return; } AM.end = t; }
+  if (!dragging) { amZoomLoad('s'); amZoomLoad('e'); }
+  amUI(); amDrawAll();
+}
+function amUI() {
+  if (!AM.built) return;
+  const ok = amOk();
+  $('#amStartIn').value = AM.start == null ? '' : amFmt(AM.start, true);
+  $('#amEndIn').value = AM.end == null ? '' : amFmt(AM.end, true);
+  const len = ok ? AM.end - AM.start : null;
+  $('#amLen').textContent = len == null ? '--:--' : amFmt(len, true);
+  const w = $('#amWarn');
+  w.hidden = !(len > AM_SHORTS);
+  if (len > AM_SHORTS) w.textContent = `3분이 넘어요. 세로로 만들어도 쇼츠가 아닌 일반 영상으로 올라가요.`;
+  ['#amHearAll', '#amSave', '#amToVid'].forEach(s => $(s).disabled = !ok);
+  $('#amHearS').disabled = AM.start == null; $('#amHearE').disabled = AM.end == null;
+  $$('#audioMode [data-bn]').forEach(b => b.disabled = (b.dataset.bn[0] === 's' ? AM.start : AM.end) == null);
+  amTime();
+}
+function amTime() { if (!AM.ix) return; $('#amPos').textContent = amFmt(amPosNow()); $('#amDur').textContent = amFmt(AM.ix.dur); $('#amPlayT').textContent = AM.playing ? '❚❚ 멈춤' : '▶ 재생'; $('#amPlay').setAttribute('aria-label', AM.playing ? '멈춤' : '재생'); }
+// play from t: the audio element gets a slice that starts on a frame boundary, so its clock maps exactly onto the file
+async function amPlayFrom(t, stopAt) {
+  if (!AM.ix) return;
+  t = Math.max(0, Math.min(AM.ix.dur - 0.05, t));
+  const a = $('#amAudio'), i = amFrame(t), i0 = Math.max(0, i - 1);
+  if (AM.url) URL.revokeObjectURL(AM.url);
+  AM.url = URL.createObjectURL(AM.file.slice(amOff(i0), AM.ix.end, 'audio/mpeg'));
+  AM.base = i0 * AM.ix.fd; AM.stopAt = stopAt ?? null;
+  a.src = AM.url;
+  try { await new Promise((res, rej) => { a.onloadedmetadata = res; a.onerror = () => rej(a.error); }); a.currentTime = Math.max(0, t - AM.base); await a.play(); }
+  catch (e) { console.error(e); toast('재생하지 못했어요.'); return; }
+  AM.playing = true; amTime();
+  cancelAnimationFrame(AM.raf);
+  const tick = () => {
+    if (!AM.playing) return;
+    const p = amPosNow();
+    if (AM.stopAt != null && p >= AM.stopAt) { AM.pos = AM.stopAt; amPause(); return; }
+    AM.pos = p; amTime(); amDrawAll(); AM.raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function amPause() {
+  const a = $('#amAudio'); if (!a) return;
+  if (AM.playing) AM.pos = Math.min(AM.stopAt ?? Infinity, AM.base + a.currentTime);
+  a.pause(); AM.playing = false; AM.stopAt = null; cancelAnimationFrame(AM.raf); amTime(); amDrawAll();
+}
+function amSeek(t) { if (!AM.ix) return; t = Math.max(0, Math.min(AM.ix.dur, t)); if (AM.playing) amPlayFrom(t); else { AM.pos = t; amTime(); amDrawAll(); } }
+
+/* ---- drawing ---- */
+function amFitCanvas(c) {
+  const r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  return { x: c.getContext('2d'), w, h, dpr };
+}
+function amDrawAll() { if (!AM.built || !AM.ix || $('#amMain').hidden) return; amDraw(); amDrawZoom('s'); amDrawZoom('e'); }
+function amDraw() {
+  const c = $('#amWave'); if (!c || !AM.ix) return;
+  const { x, w, h, dpr } = amFitCanvas(c), dur = AM.ix.dur, P = AM.peaks, per = dur / w / AM.peakStep;
+  const ink = amCss('--faint'), sel = amCss('--primary'), ph = amCss('--emph'), bg = amCss('--panel-2'), txt = amCss('--muted');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h);
+  const s0 = AM.start ?? -1, s1 = AM.end ?? (AM.start != null ? AM.start : -1);
+  if (amOk()) { x.fillStyle = sel + '33'; x.fillRect(s0 / dur * w, 0, (s1 - s0) / dur * w, h); }
+  const mid = (h - 14 * dpr) / 2, amp = mid * 0.95;
+  for (let px = 0; px < w; px++) {
+    const a = Math.floor(px * per), b = Math.max(a + 1, Math.floor((px + 1) * per)); let v = 0;
+    for (let k = a; k < b && k < P.length; k++) if (P[k] > v) v = P[k];
+    const t = (px + 0.5) / w * dur, y = Math.max(1, Math.sqrt(v) * amp);
+    x.fillStyle = amOk() && t >= s0 && t <= s1 ? sel : ink; x.fillRect(px, mid - y, 1, y * 2);
+  }
+  // minutes along the bottom
+  x.fillStyle = txt; x.font = `${11 * dpr}px Pretendard, sans-serif`; x.textBaseline = 'bottom';
+  const perMin = w / dpr / (dur / 60), stepMin = [0.5, 1, 2, 5, 10, 15, 20, 30, 60].find(m => m * perMin >= 70) || 60;
+  for (let m = stepMin; m * 60 < dur; m += stepMin) { const X = m * 60 / dur * w; x.fillRect(X, h - 14 * dpr, 1, 4 * dpr); x.fillText(amFmt(m * 60), X + 3 * dpr, h); }
+  // the start label sits left of its line and the end label right of it, so they never cover each other
+  const line = (t, col, lab, side) => { const X = Math.round(t / dur * w); x.fillStyle = col; x.fillRect(X - dpr, 0, 2 * dpr, h - 14 * dpr); if (lab) { x.font = `700 ${11 * dpr}px Pretendard, sans-serif`; x.textBaseline = 'top'; const tw = x.measureText(lab).width + 8 * dpr, lx = Math.min(w - tw, Math.max(0, side < 0 ? X - tw : X)); x.fillRect(lx, 0, tw, 16 * dpr); x.fillStyle = '#FFFFFF'; x.fillText(lab, lx + 4 * dpr, 2 * dpr); } };
+  if (AM.start != null) line(AM.start, sel, '시작', -1);
+  if (AM.end != null) line(AM.end, sel, '끝', 1);
+  line(AM.drag && AM.drag.k === 'p' && AM.playing ? AM.dragT : amPosNow(), ph);
+}
+function amDrawZoom(k) {
+  const c = $(k === 's' ? '#amZoomS' : '#amZoomE'); if (!c) return;
+  const { x, w, h, dpr } = amFitCanvas(c), z = AM.zoom[k], tb = k === 's' ? AM.start : AM.end;
+  x.fillStyle = amCss('--panel-2'); x.fillRect(0, 0, w, h);
+  x.fillStyle = amCss('--muted'); x.font = `${12 * dpr}px Pretendard, sans-serif`; x.textBaseline = 'middle';
+  if (tb == null) { x.fillText(k === 's' ? '재생하다가 ‘여기서 시작’을 누르세요' : '재생하다가 ‘여기서 끝’을 누르세요', 10 * dpr, h / 2); return; }
+  if (!z) { x.fillText('불러오는 중…', 10 * dpr, h / 2); return; }
+  const len = z.t1 - z.t0, mid = h / 2, sel = amCss('--primary'), ink = amCss('--faint'), r = z.r;
+  for (let px = 0; px < w; px++) {
+    const ta = z.t0 + px / w * len, tb2 = z.t0 + (px + 1) / w * len;
+    const a = Math.max(0, Math.floor((ta - r.t) * r.rate)), b = Math.min(r.d.length, Math.ceil((tb2 - r.t) * r.rate)); let v = 0;
+    for (let s = a; s < b; s++) { const q = r.d2 ? Math.max(Math.abs(r.d[s]), Math.abs(r.d2[s])) : Math.abs(r.d[s]); if (q > v) v = q; }
+    const inSel = amOk() ? ta >= AM.start && ta <= AM.end : (k === 's' ? ta >= tb : ta <= tb);
+    const y = Math.max(dpr, Math.sqrt(v) * mid * 0.92); x.fillStyle = inSel ? sel : ink; x.fillRect(px, mid - y, 1, y * 2);
+  }
+  // one-second ticks
+  x.fillStyle = amCss('--muted');
+  for (let s = Math.ceil(z.t0); s <= z.t1; s++) { const X = (s - z.t0) / len * w; x.fillRect(X, h - 6 * dpr, 1, 6 * dpr); }
+  const X = (tb - z.t0) / len * w; x.fillStyle = sel; x.fillRect(X - dpr, 0, 2 * dpr, h);
+  x.font = `700 ${11 * dpr}px Pretendard, sans-serif`; x.textBaseline = 'top'; const lab = (k === 's' ? '시작 ' : '끝 ') + amFmt(tb, true), tw = x.measureText(lab).width + 8 * dpr, lx = Math.min(w - tw, Math.max(0, X - tw / 2));
+  x.fillRect(lx, 0, tw, 16 * dpr); x.fillStyle = '#FFFFFF'; x.fillText(lab, lx + 4 * dpr, 2 * dpr);
+  const p = amPosNow(); if (p >= z.t0 && p <= z.t1) { x.fillStyle = amCss('--emph'); x.fillRect((p - z.t0) / len * w - dpr, 0, 2 * dpr, h); }
+}
+
+/* ---- output ---- */
+async function amClip() {
+  const ix = AM.ix, i0 = Math.max(0, Math.min(ix.n - 1, Math.floor(AM.start / ix.fd))), i1 = Math.max(i0 + 1, Math.min(ix.n, Math.ceil(AM.end / ix.fd)));
+  const stem = AM.file.name.replace(/\.[^.]+$/, ''), nm = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + '시간' : '') + m + '분' + s + '초'; };
+  const body = AM.file.slice(amOff(i0), amOff(i1)), parts = [body];
+  // variable-bitrate audio needs a small index frame up front, or players guess the length (and seek) wrong
+  const lens = new Set(); for (let i = i0; i < i1 && lens.size < 3; i++) lens.add(Math.round(amOff(i + 1) - amOff(i)));
+  if (lens.size > 2) { try { parts.unshift(await amXing(i0, i1, body.size)); } catch (e) { console.warn('xing', e); } }
+  return new File(parts, `${stem}_${nm(AM.start)}-${nm(AM.end)}.mp3`, { type: 'audio/mpeg' });
+}
+async function amXing(i0, i1, bytes) {
+  const h = new Uint8Array(await AM.file.slice(amOff(i0), amOff(i0) + 4).arrayBuffer());
+  const v1 = (h[1] >> 3 & 3) === 3, mono = (h[3] >> 6) === 3, side = v1 ? (mono ? 17 : 32) : (mono ? 9 : 17);
+  // same version and sample rate as the audio, no CRC, no padding, a bitrate big enough to hold the tag
+  const b1 = h[1] | 1, sri = (h[2] >> 2) & 3;
+  let bri = 1, len = 0; for (; bri < 15; bri++) { const hh = amHdr(0xFF, b1, bri << 4 | sri << 2); if (hh && hh.len >= side + 4 + 120 + 4) { len = hh.len; break; } }
+  if (!len) throw new Error('no-size');
+  const f = new Uint8Array(len), dv = new DataView(f.buffer), n = i1 - i0, total = bytes + len;
+  f[0] = 0xFF; f[1] = b1; f[2] = bri << 4 | sri << 2; f[3] = h[3];
+  let o = 4 + side; f.set([0x58, 0x69, 0x6E, 0x67], o); o += 4;   // "Xing"
+  dv.setUint32(o, 0x7, false); o += 4; dv.setUint32(o, n, false); o += 4; dv.setUint32(o, total, false); o += 4;
+  const base = amOff(i0);
+  for (let k = 0; k < 100; k++) { const fi = i0 + Math.min(n - 1, Math.floor(k / 100 * n)); f[o + k] = Math.min(255, Math.floor((amOff(fi) - base + len) / total * 256)); }
+  return f;
+}
+async function amSave() {
+  if (!amOk()) return; amPause();
+  const f = await amClip(); downloadBlob(f, f.name);
+  toast(`잘라서 저장했어요 (${amFmt(AM.end - AM.start)}, ${fmtBytes(f.size)}).`);
+}
+async function amToVideo() {
+  if (!amOk()) return; amPause();
+  const f = await amClip(), vertical = Math.abs(doc.w / doc.h - 9 / 16) < 0.01;
+  setMode('design');
+  let made = false;
+  if (!vertical) {
+    if (proj.vars.length >= MAX_ART) { toast('아트보드가 20개라 쇼츠 크기 아트보드를 만들지 못했어요. 하나를 지우고 다시 보내 주세요.', 4600); return; }
+    await addArtboard(1080, 1920, 'ytShorts'); made = true;
+  }
+  AV.cutFor = proj.cur;
+  await loadAudio(f);
+  if (!AV.buf) return;
+  if (made) toast('쇼츠 크기(1080×1920) 아트보드를 새로 만들고 음성을 넣어 뒀어요. 배경을 꾸민 뒤 도구 → 영상 만들기를 누르세요.', 6000);
+  else { openAV(); toast('잘라낸 음성을 영상 만들기에 넣었어요.'); }
+}
+if (new URLSearchParams(location.search).has('pmdebug')) window.__AM = { AM, amOpen, amSetB, amPlayFrom, amPause, amClip, amFrame, amSeek };
+/*AM_JS_END*/
+
+
+
+
+
 boot();
 UILANG.init(); window.UILANG = UILANG;
 })();
